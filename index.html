@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h1>🎓 Study Hub</h1>
+        <p>Learn • Plan • Achieve</p>
+
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#subjects">📚 My Subjects</a>
+            <a href="#tasks">📝 My Tasks</a>
+            <a href="#planner">📅 Weekly Planner</a>
+            <a href="#timer-section">⏱️ Timer</a>
+            <a href="#progress">📊 Progress</a>
+        </nav>
+
+        <div class="motivation">
+            <h3>🏆 You Can Do It!</h3>
+            <p>Keep going, you're closer to your goals!</p>
+        </div>
+    </div>
+
+    <main class="container" id="dashboard">
+
+    
+<header class="welcome">
+    <div>
+        <h1>Welcome to Study Hub! 👋</h1>
+        <p>Study smart, achieve more!</p>
+    </div>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+</header>
+
+
+        <section class="grid">
+
+            <div class="card" id="subjects">
+                <h2>📚 My Subjects</h2>
+                <input id="subjectInput" placeholder="Subject name">
+                <button onclick="addSubject()">Add Subject</button>
+                <ul id="subjectList"></ul>
+            </div>
+
+            <div class="card timer-card" id="timer-section">
+                <h2>⏱️ Focus Timer</h2>
+                <div id="timer">25:00</div>
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+                <div class="study-total">
+    <h3>Total Study Time</h3>
+    <p id="totalStudyTime">0 Minutes</p>
+    <div class="study-sessions">
+    <h3>Completed Sessions</h3>
+    <p id="completedSessions">0</p>
+</div>
+</div>
+            </div>
+            <div class="card" id="tasks">
+                <h2>📝 My Tasks</h2>
+                <input id="taskInput" placeholder="Enter your task">
+                <button onclick="addTask()">Add Task</button>
+                <ul id="taskList"></ul>
+            </div>
+
+            <!-- Study Streak -->
+            <div class="card streak-card">
+                <h3>Study Streak 🔥</h3>
+                <p id="studyStreak">0 Days</p>
+            </div>
+
+        </section>
+
+        
+
+      
+<div class="card goal-card">
+
+    <h3>Daily Study Goal 🎯</h3>
+
+    <input
+        type="number"
+        id="dailyGoal"
+        placeholder="Enter minutes"
+    >
+
+    <button onclick="saveGoal()">Save Goal</button>
+
+    <p id="goalProgress">0 / 120 Minutes</p>
+
+    <div class="progress-bar">
+        <div id="goalBar"></div>
+    </div>
+
+</div>
+  
+<section class="card planner-card" id="planner">
+    <h2>📅 Weekly Study Planner</h2>
+
+    <label for="planDay">Choose Day:</label>
+
+    <select id="planDay">
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+    </select>
+
+    <input
+        type="text"
+        id="planInput"
+        placeholder="What will you study?"
+    >
+
+    <button onclick="addPlan()">Add Plan</button>
+
+    <ul id="planList"></ul>
+</section>
+      
+
+<section class="card progress-card" id="progress">
+
+    <h3>📊 My Progress</h3>
+
+    <div class="progress-stats">
+
+        <div class="stat-box">
+            <h2 id="subjectCount">0</h2>
+            <p>My Subjects</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 id="completedCount">0</h2>
+            <p>Completed Tasks</p>
+        </div>
+
+    </div>
+
+    <p>Completion Rate: <span id="progressPercentage">0%</span></p>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+</section>
+<script src="script.js"></script>
+
+</body>
+</html>
